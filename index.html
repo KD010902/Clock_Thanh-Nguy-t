@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Dog 🐶</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Thanh Nguyệt ❤️</h1>
+    <div class="container">
+        <div class="main">
+<div class="dog">
+                <div class="dog">
+                <div class="dog__paws">
+                    <div class="dog__bl-leg leg">
+                        <div class="dog__bl-paw paw"></div>
+                        <div class="dog__bl-top top"></div>
+                    </div>
+                    <div class="dog__fl-leg leg">
+                        <div class="dog__fl-paw paw"></div>
+                        <div class="dog__fl-top top"></div>
+                    </div>
+                    <div class="dog__fr-leg leg">
+                        <div class="dog__fr-paw paw"></div>
+                        <div class="dog__fr-top top"></div>
+                    </div>
+                </div>
+
+                <div class="dog__body">
+                    <div class="dog__tail"></div>
+                </div>
+
+                <div class="dog__head">
+                    <div class="dog__snout">
+                        <div class="dog__eyes">
+                            <div class="dog__eye-l"></div>
+                            <div class="dog__eye-r"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dog__head-c">
+                    <div class="dog__ear-r"></div>
+                    <div class="dog__ear-l"></div>
+                </div>
+            </div>
+</div>
+            <!-- Đồng hồ  -->
+            <div id="clock"></div>
+        </div>
+        <div id="date"></div>
+    </div>
+
+    <!-- JavaScript đồng hồ -->
+<script>
+function updateDateTime() {
+    const now = new Date();
+    // ----- Giờ -----
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+    document.getElementById("clock").textContent = `${h}:${m}:${s}`;
+    // ----- Ngày Tháng Năm -----
+    const days = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+    const dayName = days[now.getDay()];
+    const date = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const year = now.getFullYear();
+    document.getElementById("date").textContent = `${dayName}, ${date}/${month}/${year}`;
+}
+
+setInterval(updateDateTime, 1000);
+updateDateTime();
+</script>
+
+</body>
+</html>
